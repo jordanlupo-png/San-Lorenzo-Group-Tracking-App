@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Lorenzo International Group — Sign Up</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+  <header class="slig-header">
+    <h1>⚽ San Lorenzo International Group</h1>
+    <p>Tuesday &amp; Thursday 7-a-side — sign up below</p>
+  </header>
+
+  <section id="register-section">
+    <article>
+      <h3>First time here? Register</h3>
+      <p class="small-note">Use your real name and phone number — this is how the group tracks strikes fairly. Your details are saved on this device so you won't need to type them again.</p>
+      <form id="register-form">
+        <label>Name
+          <input type="text" id="reg-name" placeholder="Full name" required>
+        </label>
+        <label>Phone number
+          <input type="tel" id="reg-phone" placeholder="+44 7..." required>
+        </label>
+        <button type="submit">Continue</button>
+      </form>
+    </article>
+  </section>
+
+  <section id="app-section" class="hidden">
+    <div id="status-banner" class="status-banner hidden"></div>
+    <div id="strike-row" class="strike-row"></div>
+
+    <h2 style="margin-top:1.5rem;">Upcoming games</h2>
+    <div id="games-list"></div>
+
+    <details style="margin-top:1.5rem;">
+      <summary>Group rules</summary>
+      <ul class="small-note">
+        <li>Sign up first come, first served. Put your name down for a spot.</li>
+        <li>New members must play at least one game before being added to the WhatsApp group.</li>
+        <li>From 8pm the night before a game, you can add a friend (+1). After that time group members no longer have signup priority over friends.</li>
+        <li>Pay before you play, then mark yourself paid here — and respond to the WhatsApp poll. Lying about payment is grounds for removal.</li>
+        <li>Arrive 10 minutes early. Late = more than <span id="rules-minutes">10</span> minutes after kickoff.</li>
+        <li>Drop out after 2pm on game day without a replacement, or don't show up, and it counts against you.</li>
+        <li><strong>Two-week suspension</strong> after <span id="rules-no-show">2</span> no-shows, <span id="rules-late">3</span> lates, or <span id="rules-mixed">3</span> combined payment/late-dropout issues.</li>
+        <li><strong>Removed from the group</strong> after a third suspension, or for intentionally lying about payment.</li>
+      </ul>
+    </details>
+
+    <p style="margin-top:1rem;"><a href="#" id="switch-player" class="small-note">Not you? Switch player</a></p>
+  </section>
+
+  <footer class="slig-footer">San Lorenzo International Group &middot; <a href="admin.html">Admin login</a></footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

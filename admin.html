@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLIG Admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+  <header class="slig-header">
+    <h1>⚽ SLIG Admin</h1>
+  </header>
+
+  <section id="login-section">
+    <article>
+      <h3>Admin login</h3>
+      <form id="login-form">
+        <label>Email <input type="email" id="login-email" required></label>
+        <label>Password <input type="password" id="login-password" required></label>
+        <button type="submit">Log in</button>
+      </form>
+      <p id="login-error" style="color:var(--slig-red);"></p>
+      <p class="small-note">Admin accounts are created in the Supabase dashboard — see README.md.</p>
+    </article>
+  </section>
+
+  <section id="admin-section" class="hidden">
+    <nav class="admin-nav">
+      <div>
+        <button data-tab="games" class="contrast">Games</button>
+        <button data-tab="roster">Roster</button>
+        <button data-tab="settings">Settings</button>
+      </div>
+      <button id="logout-btn" class="secondary" style="width:auto;">Log out</button>
+    </nav>
+
+    <div id="tab-games" class="tab-panel">
+      <button id="create-tuesday">+ Next Tuesday game</button>
+      <button id="create-thursday">+ Next Thursday game</button>
+      <div id="games-select-list" style="margin:0.8rem 0;"></div>
+
+      <h3 id="selected-game-title">No game selected</h3>
+      <button id="game-lock-toggle" class="secondary" style="width:auto;">Lock/Unlock</button>
+      <div style="overflow-x:auto;">
+        <table class="roster">
+          <thead><tr><th>Player</th><th>Phone</th><th>Paid</th><th>Status</th><th>Mark</th></tr></thead>
+          <tbody id="roster-game-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-roster" class="tab-panel hidden">
+      <input type="search" id="roster-search" placeholder="Search players...">
+      <div style="overflow-x:auto;">
+        <table class="roster">
+          <thead><tr><th>Name</th><th>Phone</th><th>Status</th><th>Strikes</th><th>Action</th></tr></thead>
+          <tbody id="roster-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-settings" class="tab-panel hidden">
+      <h3>Rule thresholds</h3>
+      <form id="settings-form">
+        <label>No-show limit (suspension after) <input type="number" id="cfg-no-show" min="1"></label>
+        <label>Late limit (suspension after) <input type="number" id="cfg-late" min="1"></label>
+        <label>Combined payment/late-dropout limit <input type="number" id="cfg-mixed" min="1"></label>
+        <label>Lateness minutes threshold <input type="number" id="cfg-minutes" min="1"></label>
+        <label>Late drop-out cutoff hour (24h) <input type="number" id="cfg-dropout-hour" min="0" max="23"></label>
+        <label>Friend add-time hour (24h, night before) <input type="number" id="cfg-friend-hour" min="0" max="23"></label>
+        <label>Suspensions before expulsion <input type="number" id="cfg-expulsion" min="1"></label>
+        <button type="submit">Save settings</button>
+      </form>
+      <p id="settings-msg"></p>
+    </div>
+  </section>
+
+  <footer class="slig-footer"><a href="index.html">Back to player sign-up</a></footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
